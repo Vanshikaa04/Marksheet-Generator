@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { MarksheetProvider } from "./context/MarksheetContext";
+import Navbar from "./components/Navbar";
+import Marksheet from "./pages/Marksheet";
+import PreviousData from "./pages/PreviousData";
+import "./App.css";
 
 function App() {
+  const [activeTab, setActiveTab] = useState("marksheet"); // "marksheet" | "previous"
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <MarksheetProvider>
+      <div className="app-container">
+        <Navbar activeTab={activeTab} onChangeTab={setActiveTab} />
+        <main className="main-content">
+          {activeTab === "marksheet" ? <Marksheet /> : <PreviousData />}
+        </main>
+      </div>
+    </MarksheetProvider>
   );
 }
 
